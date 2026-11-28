@@ -1,3 +1,4 @@
+// 作品一覧を描画し、表示言語と絞り込み条件を管理する。
 const LANGUAGE_KEY = 'moriomics_portfolio_language';
 const categories = window.PORTFOLIO_CATEGORIES;
 const projects = window.PORTFOLIO_PROJECTS.filter(project => project.visible).sort((a, b) => a.order - b.order);
@@ -89,6 +90,7 @@ function link(url, label, projectTitle) {
   return `<a href="${escape(url)}"${aria}>${escape(label)}</a>`;
 }
 
+// 同じ作品を代表枠と一覧に出すため、ID に表示先の接頭辞を付ける。
 function card(project, prefix) {
   const labels = words();
   const title = translate(project.title);
@@ -116,6 +118,7 @@ function card(project, prefix) {
   </article>`;
 }
 
+// カテゴリーと成果物の種類の両方に一致する作品を表示する。
 function renderResults() {
   const inCategory = projects.filter(project => category === 'all' || project.categoryId === category);
   const found = inCategory.filter(project => kind === 'all' || project.kindId === kind);
@@ -130,6 +133,7 @@ function renderResults() {
   empty.textContent = inCategory.length ? words().emptyFilter : words().emptyCategory;
 }
 
+// 表示言語を切り替えても、選択中の絞り込み条件を引き継ぐ。
 function render() {
   const labels = words();
   const otherLanguage = language === 'ja' ? 'en' : 'ja';
@@ -175,6 +179,7 @@ function setLanguage(nextLanguage) {
   render();
 }
 
+// 言語切り替えと絞り込みに画面の操作を結び付ける。
 byId('langJa').addEventListener('click', () => setLanguage('ja'));
 byId('langEn').addEventListener('click', () => setLanguage('en'));
 byId('category-all').addEventListener('click', () => {

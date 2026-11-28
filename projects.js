@@ -1,3 +1,4 @@
+// カテゴリーの表示名と、掲載作品の順序・説明・リンクを定義する。
 window.PORTFOLIO_CATEGORIES = {
   "social-business": {
     "ja": "社会科学・ビジネス分析",
@@ -21,6 +22,7 @@ window.PORTFOLIO_CATEGORIES = {
   }
 };
 
+// 代表枠と一覧は同じ作品データを参照する。
 window.PORTFOLIO_PROJECTS = [
   {
     "id": "cellular-senescence-transcriptome-analysis",
