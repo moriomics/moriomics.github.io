@@ -3,113 +3,94 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Software projects by moriomics: research, laboratory, document, image-processing, and productivity tools.">
-  <title>moriomics | Portfolio</title>
+  <meta name="description" content="moriomicsのポートフォリオ。生命科学のデータ解析、統計解析Notebook、研究・実務を支えるツールを掲載しています。">
+  <link rel="canonical" href="https://moriomics.github.io/">
+  <title>moriomics | ライフサイエンスとデータ分析</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="projects.js" defer></script>
+  <script src="script.js" defer></script>
 </head>
-<body>
-  <header class="site-header">
-    <div class="header-inner">
-      <a class="brand" href="#top" aria-label="Portfolio home">moriomics</a>
-      <div class="header-actions">
-        <nav class="nav" aria-label="Primary navigation">
-          <a href="#tools" data-i18n="navTools">Tools</a>
-          <a href="#data-analysis" data-i18n="navDataAnalysis">Data Analysis</a>
-          <a href="#case-studies" data-i18n="navCaseStudies">Case Studies</a>
-          <a href="#about" data-i18n="navAbout">About</a>
-        </nav>
-        <div class="language-switch" aria-label="Language">
-          <button type="button" id="langJa">日本語</button>
-          <button type="button" id="langEn">English</button>
-        </div>
+<body id="top">
+  <a class="skip" href="#main" data-text="skip">本文へ移動</a>
+  <header class="header">
+    <div class="wrap bar">
+      <a class="brand" href="#top">moriomics</a>
+      <nav class="nav" data-label="navigation" aria-label="メインナビゲーション">
+        <a href="#selected" data-text="selected">代表作品</a>
+        <a href="#projects" data-text="projects">全プロジェクト</a>
+        <a href="#skills" data-text="skillsNav">技術</a>
+        <a href="#about" data-text="about">プロフィール</a>
+      </nav>
+      <div class="languages" role="group" data-label="language" aria-label="表示言語">
+        <button type="button" id="langJa" lang="ja" aria-pressed="true">日本語</button>
+        <button type="button" id="langEn" lang="en" aria-pressed="false">English</button>
       </div>
     </div>
   </header>
-
-  <main id="top">
-    <section class="hero">
-      <div class="hero-inner">
-        <p class="eyebrow" data-i18n="eyebrow">PORTFOLIO</p>
-        <h1 data-i18n="heroTitle">制作したツール</h1>
-        <p class="hero-lead" data-i18n="heroLead">画像処理、文献探索、PDF処理、実験計算などのツールを掲載しています。</p>
-        <div class="hero-links">
-          <a class="button primary" href="#tools" data-i18n="viewProjects">作品を見る</a>
-          <a class="button secondary" href="https://github.com/moriomics" target="_blank" rel="noopener noreferrer">GitHub</a>
+  <main id="main" class="wrap" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <h1 id="hero-title" data-text="headline">生命科学の問いを、データから探る</h1>
+        <p class="lead" data-text="intro">ライフサイエンスを主な対象に、データ分析と統計解析を学び、分析コードや研究を支えるツールを公開しています。</p>
+        <div class="actions">
+          <a class="primary" href="#selected" data-text="explore">代表作品を見る</a>
+          <a class="secondary" href="https://github.com/moriomics">GitHub</a>
         </div>
       </div>
-    </section>
-
-    <section id="tools" class="section">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker" data-i18n="toolsKicker">Portfolio</p>
-          <h2 data-i18n="toolsTitle">Tools</h2>
-        </div>
-      </div>
-
-      <div id="projectGrid" class="project-grid" aria-live="polite"></div>
-      <noscript>This portfolio requires JavaScript to display the tools.</noscript>
-    </section>
-
-    <section id="data-analysis" class="section portfolio-category">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">Portfolio</p>
-          <h2>Data Analysis</h2>
-        </div>
-      </div>
-      <article class="analysis-card">
-        <div class="project-topline">
-          <span class="project-type" data-i18n="senescenceType">Transcriptome analysis</span>
-        </div>
-        <h3 data-i18n="senescenceTitle">Cellular Senescence Transcriptome Analysis</h3>
-        <p data-i18n="senescenceDescription">ヒト皮膚線維芽細胞のNormal・Senescence・Treatment条件を比較し、老化に伴う発現変化とTreatmentによるNormal方向への変化を探索。</p>
-        <dl class="analysis-details">
-          <div><dt>Objective</dt><dd data-i18n="senescenceObjective">老化関連遺伝子とTreatmentによる回復候補を探索。</dd></div>
-          <div><dt>Data</dt><dd data-i18n="senescenceData">Private microarray expression dataset</dd></div>
-          <div><dt>Methods / Technologies</dt><dd>Python / Microarray / Fold-change analysis / GO enrichment / Fisher's exact test / FDR / Visualization</dd></div>
-          <div><dt>Analysis</dt><dd data-i18n="senescenceAnalysis">QC → 2-fold変動遺伝子抽出 → Normal方向への回復評価 → GO解析 → 候補遺伝子整理</dd></div>
-          <div><dt>Summary</dt><dd data-i18n="senescenceSummary">718遺伝子から、Normal方向へ変化した181遺伝子を抽出し、51遺伝子の強いTreatment応答サブグループを整理。</dd></div>
-          <div><dt>Validation / Limitations</dt><dd data-i18n="senescenceLimitations">各条件1サンプル（n=1）の探索的解析であり、遺伝子ごとの統計的有意差は評価していません。発現量のNormal方向への変化は生物学的機能の回復を証明しません。</dd></div>
-          <div><dt>Reproducibility</dt><dd data-i18n="senescenceReproducibility">解析コードと依存関係はGitHubで公開。元のマイクロアレイデータは非公開のため、完全な第三者再現にはデータへのアクセス権が必要です。</dd></div>
+      <aside class="focus" aria-labelledby="focus-title">
+        <h2 id="focus-title" data-text="focus">取り組みの軸</h2>
+        <dl>
+          <div><dt data-text="domain">対象</dt><dd data-text="life">ライフサイエンス</dd></div>
+          <div><dt data-text="practice">主な実践</dt><dd data-text="analytics">データ分析・統計解析</dd></div>
+          <div><dt data-text="support">分析を支える技術</dt><dd data-text="development">ソフトウェア開発</dd></div>
         </dl>
-        <div class="project-links">
-          <a class="text-link muted" href="https://github.com/moriomics/cellular-senescence-transcriptome-analysis" target="_blank" rel="noopener noreferrer"><span>GitHub</span><span aria-hidden="true">↗</span></a>
-        </div>
-      </article>
-
+      </aside>
     </section>
 
-    <section id="case-studies" class="section portfolio-category">
-      <div class="section-heading">
-        <div>
-          <p class="section-kicker">Portfolio</p>
-          <h2>Case Studies</h2>
-        </div>
-      </div>
-      <div class="empty-section">
-        <p data-i18n="caseStudiesPlaceholder">ケーススタディは後日追加予定です。</p>
-      </div>
+    <section id="selected" aria-labelledby="selected-title">
+      <span id="data-analysis" class="anchor" aria-hidden="true"></span>
+      <span id="case-studies" class="anchor" aria-hidden="true"></span>
+      <h2 id="selected-title" data-text="selected">代表作品</h2>
+      <div id="featured" class="featured"></div>
+      <noscript><p>公開コードと作品は <a href="https://github.com/moriomics">GitHub</a> で確認できます。 JavaScript enables project filtering and language selection.</p></noscript>
     </section>
 
-    <section id="about" class="section about-section">
-      <div class="about-card">
-        <p class="section-kicker" data-i18n="aboutKicker">About this portfolio</p>
-        <h2 data-i18n="aboutTitle">このポートフォリオについて</h2>
-        <p data-i18n="aboutText1">このページはGitHubの全Publicリポジトリ一覧ではなく、ポートフォリオとして選んだプロジェクトを紹介しています。</p>
-        <p data-i18n="aboutText2">各作品では、概要、使用技術、実際に動くWebアプリ、ソースコードへのリンクを確認できます。</p>
+    <section id="projects" aria-labelledby="projects-title">
+      <span id="tools" class="anchor" aria-hidden="true"></span>
+      <h2 id="projects-title" data-text="projects">全プロジェクト</h2>
+      <div id="filters" hidden>
+        <div class="category-header">
+          <h3 id="category-title" data-text="category">カテゴリーから探す</h3>
+          <button type="button" id="category-all" aria-pressed="true"></button>
+        </div>
+        <div id="categories" class="categories" role="group" aria-labelledby="category-title"></div>
+        <div class="filter-bar">
+          <label for="kind">
+            <span data-text="kind">成果物の種類</span>
+            <select id="kind"></select>
+          </label>
+          <p id="count" role="status" aria-atomic="true"></p>
+          <button type="button" id="reset" data-text="reset">絞り込みをリセット</button>
+        </div>
       </div>
+      <div id="projectGrid" class="project-grid"></div>
+      <p id="empty" class="empty" hidden></p>
+    </section>
+
+    <section id="skills" aria-labelledby="skills-title">
+      <h2 id="skills-title" data-text="skills">作品で確認できる技術</h2>
+      <div id="skill-grid" class="skill-grid"></div>
+    </section>
+
+    <section id="about" class="profile" aria-labelledby="about-title">
+      <h2 id="about-title" data-text="about">プロフィール</h2>
+      <p data-text="profile">ライフサイエンス、データ分析、統計解析を主軸とするキャリアを目指しています。学習と個人制作を通じて、解析の手順や前提を記録し、分析や実験を支えるソフトウェアを開発しています。</p>
+      <a href="https://github.com/moriomics">GitHub</a>
     </section>
   </main>
-
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>© <span id="year"></span>moriomics</span>
-      <a href="https://github.com/moriomics" target="_blank" rel="noopener noreferrer">github.com/moriomics ↗</a>
-    </div>
+  <footer class="wrap footer">
+    <span>© <span id="year">2026</span> moriomics</span>
+    <a href="https://github.com/moriomics">GitHub</a>
   </footer>
-
-  <script src="projects.js"></script>
-  <script src="script.js"></script>
 </body>
 </html>

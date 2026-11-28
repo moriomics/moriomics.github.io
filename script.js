@@ -1,196 +1,202 @@
 const LANGUAGE_KEY = 'moriomics_portfolio_language';
-
-const I18N = {
+const categories = window.PORTFOLIO_CATEGORIES;
+const projects = window.PORTFOLIO_PROJECTS.filter(project => project.visible).sort((a, b) => a.order - b.order);
+const featured = projects.filter(project => project.featuredOrder != null).sort((a, b) => a.featuredOrder - b.featuredOrder);
+const kinds = {
+  all: { ja: 'すべての種類', en: 'All types' },
+  'data-analysis': { ja: 'データ分析', en: 'Data analysis' },
+  'analysis-tool': { ja: '解析ツール', en: 'Analysis tool' },
+  application: { ja: 'アプリケーション', en: 'Application' }
+};
+const platforms = {
+  notebook: { ja: 'Notebook', en: 'Notebook' },
+  web: { ja: 'Web', en: 'Web' },
+  desktop: { ja: 'デスクトップ', en: 'Desktop' },
+  extension: { ja: 'ブラウザ拡張', en: 'Browser extension' }
+};
+const copy = {
   ja: {
-    navTools: 'Tools',
-    navDataAnalysis: 'Data Analysis',
-    navCaseStudies: 'Case Studies',
-    navAbout: 'About',
-    eyebrow: 'PORTFOLIO',
-    heroTitle: 'プロジェクト',
-    heroLead: 'ツール開発やデータ分析の実績を掲載しています。',
-    viewProjects: 'プロジェクトを見る',
-    toolsKicker: 'Portfolio',
-    toolsTitle: 'Tools',
-    dataAnalysisPlaceholder: '分析事例は後日追加予定です。',
-    senescenceType: 'Transcriptome analysis',
-    senescenceTitle: 'Cellular Senescence Transcriptome Analysis',
-    senescenceDescription: 'ヒト皮膚線維芽細胞のNormal・Senescence・Treatment条件を比較し、老化に伴う発現変化とTreatmentによるNormal方向への変化を探索。',
-    senescenceObjective: '老化関連遺伝子とTreatmentによる回復候補を探索。',
-    senescenceData: 'Private microarray expression dataset',
-    senescenceAnalysis: 'QC → 2-fold変動遺伝子抽出 → Normal方向への回復評価 → GO解析 → 候補遺伝子整理',
-    senescenceSummary: '24,351 probe setsのマイクロアレイデータから、細胞老化に伴い2倍以上変化した718遺伝子を抽出。TreatmentによるNormal方向への発現変化を評価し、181遺伝子を回復候補、うち51遺伝子を強いTreatment応答候補として整理。',
-    senescenceLimitations: '各条件1サンプル（n=1）の探索的解析であり、遺伝子ごとの統計的有意差は評価していません。発現量のNormal方向への変化は生物学的機能の回復を証明しません。',
-    senescenceReproducibility: '解析コードと依存関係はGitHubで公開。元のマイクロアレイデータは非公開のため、完全な第三者再現にはデータへのアクセス権が必要です。',
-    skinAgingType: 'Gene expression analysis',
-    skinAgingTitle: 'GEO Age-Associated Gene Expression Analysis',
-    skinAgingDescription: '公開NCBI GEOのマイクロアレイ・bulk RNA-seqデータを用いて、年齢と特定遺伝子の発現量の関連を探索するPython Notebook。',
-    skinAgingObjective: '任意のNCBI Gene IDを指定し、加齢と発現量の関連を探索。',
-    skinAgingAnalysis: 'GSE・Gene ID指定 → 発現量と年齢情報の取得 → 年齢との関連・群間差の解析 → CSV・グラフ出力',
-    skinAgingSummary: 'GSEごとのメタデータや発現量の尺度を確認しながら使用する探索的解析Notebook。',
-    caseStudiesPlaceholder: 'ケーススタディは後日追加予定です。',
-    webApp: 'Web App',
-    aboutKicker: 'About this portfolio',
-    aboutTitle: 'このポートフォリオについて',
-    aboutText1: 'このページはGitHubの全Publicリポジトリ一覧ではなく、ポートフォリオとして選んだプロジェクトを紹介しています。',
-    aboutText2: '各作品では、概要、使用技術、実際に動くWebアプリ、ソースコードへのリンクを確認できます。'
+    title: 'moriomics | ライフサイエンスとデータ分析',
+    description: 'moriomicsのポートフォリオ。生命科学のデータ解析、統計解析Notebook、研究・実務を支えるツールを掲載しています。',
+    navigation: 'メインナビゲーション', language: '表示言語', skip: '本文へ移動',
+    headline: '生命科学の問いを、データから探る',
+    intro: 'ライフサイエンスを主な対象に、データ分析と統計解析を学び、分析コードや研究を支えるツールを公開しています。',
+    explore: '代表作品を見る', focus: '取り組みの軸', domain: '対象', life: 'ライフサイエンス',
+    practice: '主な実践', analytics: 'データ分析・統計解析', support: '分析を支える技術', development: 'ソフトウェア開発',
+    selected: '代表作品', projects: '全プロジェクト', category: 'カテゴリーから探す', all: 'すべて',
+    kind: '成果物の種類', reset: '絞り込みをリセット', skillsNav: '技術', skills: '作品で確認できる技術',
+    about: 'プロフィール',
+    profile: 'ライフサイエンス、データ分析、統計解析を主軸とするキャリアを目指しています。学習と個人制作を通じて、解析の手順や前提を記録し、分析や実験を支えるソフトウェアを開発しています。',
+    emptyCategory: 'このカテゴリーの掲載作品はまだありません。',
+    emptyFilter: '選択した条件に一致する作品はありません。',
+    count: (shown, total) => `${total} 件中 ${shown} 件を表示`,
+    details: '方法・制約と根拠', github: 'コードを読む', notebook: 'Notebookを開く', webApp: 'Webアプリを開く', source: '根拠資料'
   },
   en: {
-    navTools: 'Tools',
-    navDataAnalysis: 'Data Analysis',
-    navCaseStudies: 'Case Studies',
-    navAbout: 'About',
-    eyebrow: 'PORTFOLIO',
-    heroTitle: 'Projects',
-    heroLead: 'Selected projects in software development and data analysis.',
-    viewProjects: 'View projects',
-    toolsKicker: 'Portfolio',
-    toolsTitle: 'Tools',
-    dataAnalysisPlaceholder: 'Data analysis examples will be added later.',
-    senescenceType: 'Transcriptome analysis',
-    senescenceTitle: 'Cellular Senescence Transcriptome Analysis',
-    senescenceDescription: 'Exploratory comparison of Normal, Senescence, and Treatment conditions in human dermal fibroblasts to identify senescence-associated expression changes and shifts toward the Normal state after Treatment.',
-    senescenceObjective: 'Identify senescence-associated genes and Treatment recovery candidates.',
-    senescenceData: 'Private microarray expression dataset',
-    senescenceAnalysis: 'QC → two-fold change filtering → recovery toward Normal → GO analysis → candidate prioritization',
-    senescenceSummary: 'From 24,351 microarray probe sets, 718 genes showing at least a two-fold senescence-associated expression change were identified. Treatment-associated shifts toward the Normal expression state were evaluated, yielding 181 recovery candidates, including 51 strong Treatment-response candidates.',
-    senescenceLimitations: 'This is an exploratory analysis with one sample per condition (n=1); gene-level statistical significance was not evaluated. Shifts toward Normal expression do not establish functional recovery.',
-    senescenceReproducibility: 'Code and dependencies are available on GitHub. The source microarray dataset is private, so full independent reproduction requires authorized access.',
-    skinAgingType: 'Gene expression analysis',
-    skinAgingTitle: 'GEO Age-Associated Gene Expression Analysis',
-    skinAgingDescription: 'A Python notebook for exploring age-associated gene expression in public NCBI GEO microarray and bulk RNA-seq datasets.',
-    skinAgingObjective: 'Explore age-related expression patterns for a selected NCBI Gene ID.',
-    skinAgingAnalysis: 'Select GSE and Gene ID → extract expression and age metadata → analyze age associations and group differences → export CSV and plots',
-    skinAgingSummary: 'Exploratory notebook requiring dataset-specific checks of sample metadata and expression units.',
-    caseStudiesPlaceholder: 'Case studies will be added later.',
-    webApp: 'Web App',
-    aboutKicker: 'About this portfolio',
-    aboutTitle: 'About this portfolio',
-    aboutText1: 'This page presents selected projects as a portfolio rather than listing every public GitHub repository.',
-    aboutText2: 'Each project includes a summary, technologies used, a live web application when available, and a link to the source code.'
+    title: 'moriomics | Life science and data analysis',
+    description: 'Portfolio by moriomics featuring life science data analysis, statistical notebooks, and tools for research and practical work.',
+    navigation: 'Main navigation', language: 'Display language', skip: 'Skip to content',
+    headline: 'Exploring life science questions through data',
+    intro: 'I study and practise data analysis and statistics with a focus on life sciences. I publish analysis code and tools that support research.',
+    explore: 'Explore selected work', focus: 'Areas of focus', domain: 'Subject area', life: 'Life sciences',
+    practice: 'Main practice', analytics: 'Data analysis and statistics', support: 'Supporting skill', development: 'Software development',
+    selected: 'Selected work', projects: 'All projects', category: 'Browse by category', all: 'All',
+    kind: 'Deliverable type', reset: 'Reset filters', skillsNav: 'Technologies', skills: 'Technologies used in projects',
+    about: 'Profile',
+    profile: 'I aim to build a career centred on life sciences, data analysis and statistics. Through self-directed projects, I document analytical steps and assumptions and build software for analysis and laboratory work.',
+    emptyCategory: 'There are no published projects in this category yet.',
+    emptyFilter: 'No projects match the selected filters.',
+    count: (shown, total) => `Showing ${shown} of ${total} projects`,
+    details: 'Methods, limitations and evidence', github: 'Read code', notebook: 'Open notebook', webApp: 'Open web app', source: 'Evidence'
   }
 };
+const skills = [
+  {
+    title: { ja: 'データ整形と可視化', en: 'Data preparation and visualisation' },
+    summary: { ja: 'Python・pandasで発現データを整形し、候補選定の過程を可視化。', en: 'Python and pandas for preparing expression data and visualising candidate selection.' },
+    projectId: 'cellular-senescence-transcriptome-analysis'
+  },
+  {
+    title: { ja: '統計手法の実装', en: 'Statistical methods' },
+    summary: { ja: 'GEO解析 Notebook に OLS 回帰、Spearman 相関、Welch の t 検定を実装。', en: 'OLS regression, Spearman correlation and Welch’s t-test in a GEO analysis notebook.' },
+    projectId: 'geo-age-expression'
+  },
+  {
+    title: { ja: '研究を支えるツール開発', en: 'Software for research workflows' },
+    summary: { ja: 'HTML・CSS・JavaScriptで実験計算の画面を構成し、PubChem APIと連携。', en: 'HTML, CSS and JavaScript for a laboratory calculator that integrates the PubChem API.' },
+    projectId: 'mol-calculator'
+  }
+];
 
-let language = localStorage.getItem(LANGUAGE_KEY) === 'en' ? 'en' : 'ja';
+const byId = id => document.getElementById(id);
+let language = 'ja';
+try {
+  if (localStorage.getItem(LANGUAGE_KEY) === 'en') language = 'en';
+} catch {
+  // Storage may be blocked in private or local preview contexts.
+}
+let category = 'all';
+let kind = 'all';
+const words = () => copy[language];
+const translate = value => value[language];
+const escape = value => String(value).replace(/[&<>"']/g, character => ({
+  '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+})[character]);
 
-function createExternalLink(label, href, muted = false) {
-  const link = document.createElement('a');
-  link.className = `text-link${muted ? ' muted' : ''}`;
-  link.href = href;
-  link.target = '_blank';
-  link.rel = 'noopener noreferrer';
-
-  const labelSpan = document.createElement('span');
-  labelSpan.textContent = label;
-  const arrow = document.createElement('span');
-  arrow.setAttribute('aria-hidden', 'true');
-  arrow.textContent = '↗';
-
-  link.append(labelSpan, arrow);
-  return link;
+function link(url, label, projectTitle) {
+  if (!url) return '';
+  const aria = projectTitle ? ` aria-label="${escape(label)} · ${escape(projectTitle)}"` : '';
+  return `<a href="${escape(url)}"${aria}>${escape(label)}</a>`;
 }
 
-function renderProjects() {
-  const grid = document.getElementById('projectGrid');
-  const projects = Array.isArray(window.PORTFOLIO_PROJECTS)
-    ? window.PORTFOLIO_PROJECTS.filter((project) => project.visible)
-    : [];
-
-  grid.replaceChildren();
-
-  projects.forEach((project, index) => {
-    const article = document.createElement('article');
-    article.className = 'project-card';
-    if (project.featured) article.classList.add('featured');
-    if (project.wide) article.classList.add('wide-card');
-
-    const topline = document.createElement('div');
-    topline.className = 'project-topline';
-
-    const type = document.createElement('span');
-    type.className = 'project-type';
-    type.textContent = project.type?.[language] || project.type?.en || '';
-
-    const number = document.createElement('span');
-    number.className = 'project-number';
-    number.textContent = String(index + 1).padStart(2, '0');
-
-    topline.append(type, number);
-
-    const title = document.createElement('h3');
-    title.textContent = project.title;
-
-    const description = document.createElement('p');
-    description.textContent = project.description?.[language] || project.description?.en || '';
-
-    const tech = document.createElement('div');
-    tech.className = 'tech';
-    tech.setAttribute('aria-label', 'Technologies');
-    (project.technologies || []).forEach((name) => {
-      const chip = document.createElement('span');
-      chip.textContent = name;
-      tech.appendChild(chip);
-    });
-
-    const links = document.createElement('div');
-    links.className = 'project-links';
-
-    if (project.webApp) {
-      links.appendChild(createExternalLink(I18N[language].webApp, project.webApp));
-    } else if (project.note) {
-      const note = document.createElement('span');
-      note.className = 'desktop-note';
-      note.textContent = project.note[language] || project.note.en || '';
-      links.appendChild(note);
-    }
-
-    if (project.github) {
-      links.appendChild(createExternalLink('GitHub', project.github, true));
-    }
-
-    article.append(topline, title, description, tech);
-    if (project.details?.[language]) {
-      const details = document.createElement('dl');
-      details.className = 'analysis-details project-details';
-      project.details[language].forEach(([label, value]) => {
-        const item = document.createElement('div');
-        const term = document.createElement('dt');
-        term.textContent = label;
-        const definition = document.createElement('dd');
-        definition.textContent = value;
-        item.append(term, definition);
-        details.appendChild(item);
-      });
-      article.appendChild(details);
-    }
-    article.appendChild(links);
-    grid.appendChild(article);
-  });
+function card(project, prefix) {
+  const labels = words();
+  const title = translate(project.title);
+  const heading = `${prefix}-${project.id}`;
+  const meta = [categories[project.categoryId], kinds[project.kindId], platforms[project.platformId]]
+    .map(value => escape(translate(value))).join(' · ');
+  const technologies = project.technologies.map(value => `<li>${escape(value)}</li>`).join('');
+  const sources = project.sources.map(source => link(source.url, labels.source, title)).join('');
+  return `<article class="card" id="${heading}" aria-labelledby="${heading}-title">
+    <p class="meta">${meta}</p>
+    <h3 id="${heading}-title">${escape(title)}</h3>
+    <p>${escape(translate(project.summary))}</p>
+    <ul class="tags">${technologies}</ul>
+    ${project.limitations ? `<p class="limit">${escape(translate(project.limitations))}</p>` : ''}
+    <div class="links">
+      ${link(project.links.webApp, labels.webApp, title)}
+      ${link(project.links.notebook, labels.notebook, title)}
+      ${link(project.links.github, labels.github, title)}
+    </div>
+    <details class="details">
+      <summary>${labels.details}</summary>
+      ${project.methodSummary ? `<p>${escape(translate(project.methodSummary))}</p>` : ''}
+      ${sources}
+    </details>
+  </article>`;
 }
 
-function applyLanguage() {
+function renderResults() {
+  const inCategory = projects.filter(project => category === 'all' || project.categoryId === category);
+  const found = inCategory.filter(project => kind === 'all' || project.kindId === kind);
+  byId('category-all').setAttribute('aria-pressed', String(category === 'all'));
+  for (const button of byId('categories').children) {
+    button.setAttribute('aria-pressed', String(category === button.value));
+  }
+  byId('count').textContent = words().count(found.length, projects.length);
+  byId('projectGrid').innerHTML = found.map(project => card(project, 'project')).join('');
+  const empty = byId('empty');
+  empty.hidden = found.length > 0;
+  empty.textContent = inCategory.length ? words().emptyFilter : words().emptyCategory;
+}
+
+function render() {
+  const labels = words();
+  const otherLanguage = language === 'ja' ? 'en' : 'ja';
   document.documentElement.lang = language;
-  document.querySelectorAll('[data-i18n]').forEach((element) => {
-    const value = I18N[language][element.dataset.i18n];
-    if (value) element.textContent = value;
-  });
-  document.getElementById('langJa').classList.toggle('active', language === 'ja');
-  document.getElementById('langEn').classList.toggle('active', language === 'en');
-  document.title = 'moriomics | Portfolio';
-  renderProjects();
+  document.title = labels.title;
+  document.querySelector('meta[name="description"]').content = labels.description;
+  for (const node of document.querySelectorAll('[data-text]')) node.textContent = labels[node.dataset.text];
+  for (const node of document.querySelectorAll('[data-label]')) node.setAttribute('aria-label', labels[node.dataset.label]);
+  byId('langJa').setAttribute('aria-pressed', String(language === 'ja'));
+  byId('langEn').setAttribute('aria-pressed', String(language === 'en'));
+  byId('featured').innerHTML = featured.map(project => card(project, 'selected')).join('');
+  byId('category-all').textContent = `${labels.all} (${projects.length})`;
+  byId('categories').innerHTML = Object.entries(categories).map(([id, name]) => {
+    const count = projects.filter(project => project.categoryId === id).length;
+    return `<button class="category" type="button" value="${id}" aria-pressed="false">
+      <span><strong>${escape(translate(name))}</strong><small lang="${otherLanguage}">${escape(name[otherLanguage])}</small></span>
+      <span class="category-count">${count}</span>
+    </button>`;
+  }).join('');
+  byId('kind').innerHTML = Object.entries(kinds).map(([id, name]) =>
+    `<option value="${id}">${escape(translate(name))}</option>`
+  ).join('');
+  byId('kind').value = kind;
+  byId('skill-grid').innerHTML = skills.map(skill => {
+    const project = projects.find(entry => entry.id === skill.projectId);
+    if (!project) return '';
+    return `<article class="card"><h3>${escape(translate(skill.title))}</h3>
+      <p>${escape(translate(skill.summary))}</p>
+      ${link(project.links.notebook || project.links.github, translate(project.title))}
+    </article>`;
+  }).join('');
+  renderResults();
 }
 
-document.getElementById('langJa').addEventListener('click', () => {
-  language = 'ja';
-  localStorage.setItem(LANGUAGE_KEY, language);
-  applyLanguage();
-});
+function setLanguage(nextLanguage) {
+  if (language === nextLanguage) return;
+  language = nextLanguage;
+  try {
+    localStorage.setItem(LANGUAGE_KEY, language);
+  } catch {
+    // Language switching still works for the current page.
+  }
+  render();
+}
 
-document.getElementById('langEn').addEventListener('click', () => {
-  language = 'en';
-  localStorage.setItem(LANGUAGE_KEY, language);
-  applyLanguage();
+byId('langJa').addEventListener('click', () => setLanguage('ja'));
+byId('langEn').addEventListener('click', () => setLanguage('en'));
+byId('category-all').addEventListener('click', () => {
+  category = 'all';
+  renderResults();
 });
-
-document.getElementById('year').textContent = String(new Date().getFullYear());
-applyLanguage();
+byId('categories').addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  category = button.value;
+  renderResults();
+});
+byId('kind').addEventListener('change', event => {
+  kind = event.target.value;
+  renderResults();
+});
+byId('reset').addEventListener('click', () => {
+  category = 'all';
+  kind = 'all';
+  byId('kind').value = kind;
+  renderResults();
+});
+byId('year').textContent = new Date().getFullYear();
+render();
+byId('filters').hidden = false;

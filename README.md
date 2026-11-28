@@ -1,78 +1,27 @@
 # moriomics Portfolio
 
-A curated GitHub Pages portfolio for selected software projects.
+## 日本語
 
-The site intentionally shows only projects chosen for portfolio use rather than automatically listing every public GitHub repository.
+生命科学を中心としたデータ分析、統計解析 Notebook、研究・実務を支えるツールを紹介する GitHub Pages ポートフォリオです。代表作品のほか、掲載作品をカテゴリーと成果物の種類で絞り込めます。画面は日本語と英語に切り替えられます。
 
-## Project visibility management
+## English
 
-Portfolio entries are managed in `projects.js`.
+A GitHub Pages portfolio featuring life science data analyses, statistical notebooks, and tools for research and practical work. Browse selected work or filter the project catalog by category and deliverable type. The interface is available in Japanese and English.
 
-Each project has a `visible` setting:
+## 使い方 / Quick start
 
-```js
-{
-  title: "Molarity Calculator",
-  visible: true,
-  // ...
-}
-```
+- [公開サイト / Published site](https://moriomics.github.io/)
+- ローカルでは `index.html` をブラウザで開きます。ビルドは不要です。 / Open `index.html` in a browser for a local preview. No build step is required.
+- 掲載作品は `projects.js` で管理します。`visible` で掲載の可否、`order` で一覧の順序、`featuredOrder` で代表作品の順序を指定します。`featuredOrder: null` の作品は代表枠に表示されません。 / Manage projects in `projects.js`. Set `visible` for inclusion, `order` for catalog order, and `featuredOrder` for featured order. Use `featuredOrder: null` to omit a project from the featured section.
 
-- `visible: true` — the project is shown on the portfolio.
-- `visible: false` — the project remains in `projects.js` but is hidden from the portfolio.
+## 表示環境 / Display
 
-The display order is the same as the order of entries in `projects.js`. Project numbers are generated automatically from the currently visible entries.
+Meiryo UI を使用します。端末に搭載されていない場合は、ブラウザ既定のサンセリフ体で表示されます。
 
-This makes it possible to change which projects are shown to employers without deleting repositories or editing the main HTML layout.
+The site uses Meiryo UI. If it is unavailable on the device, the browser uses its default sans-serif font.
 
-## Portfolio sections
+## ライセンス / License
 
-The site is organized into:
+オープンソースライセンスは付与されていません。ソースコードはポートフォリオの閲覧・評価用に公開しており、再利用、改変、再配布の許諾は付与していません。
 
-- Tools
-- Data Analysis
-- Case Studies
-
-Data Analysis and Case Studies are currently placeholders and will be populated later.
-
-## Included tools
-
-The current Tools configuration includes:
-
-- OpenAlex Literature Search
-- Molarity Calculator
-- PDF Toolkit
-- [Local Transcriber](https://github.com/moriomics/local-transcriber) — Windows desktop transcription app
-- Image Resizer
-- Grayscale Trinarization Desktop App
-
-## Features
-
-- Responsive single-page portfolio
-- Separate Tools, Data Analysis, and Case Studies sections
-- Japanese / English two-button language switch
-- Project summary, technologies, live web-app link, and GitHub source link
-- Project cards generated from a single configuration file
-- `visible: true / false` control for portfolio inclusion
-- Selected-project curation independent of the full public repository list
-- No framework or build step required
-
-## Files
-
-- `index.html` — Portfolio page structure
-- `projects.js` — Project list, descriptions, technologies, links, ordering, and visibility settings
-- `styles.css` — Responsive styling
-- `script.js` — Project rendering and Japanese / English UI switching
-
-## Deployment
-
-This repository is published as the GitHub Pages user site:
-
-`https://moriomics.github.io/`
-
-## License
-
-No open-source license is included.
-
-Source code is publicly available for portfolio and review purposes. No license for reuse, modification, or redistribution is granted.
-
+No open-source license is included. Source code is publicly available for portfolio and review purposes. No license for reuse, modification, or redistribution is granted.

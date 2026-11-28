@@ -1,234 +1,435 @@
+window.PORTFOLIO_CATEGORIES = {
+  "social-business": {
+    "ja": "社会科学・ビジネス分析",
+    "en": "Social Science & Business Analytics"
+  },
+  "life-omics": {
+    "ja": "ライフサイエンス・オミクス解析",
+    "en": "Life Science & Omics Analytics"
+  },
+  "data-engineering-bi": {
+    "ja": "データ基盤・可視化",
+    "en": "Data Engineering & BI"
+  },
+  "productivity-analytics-apps": {
+    "ja": "業務自動化・解析ツール",
+    "en": "Productivity & Analytics Apps"
+  },
+  "other-ml-modeling": {
+    "ja": "その他（機械学習・モデリング検証等）",
+    "en": "Other: Machine Learning & Modeling"
+  }
+};
+
 window.PORTFOLIO_PROJECTS = [
   {
-    id: "openalex-literature-search",
-    visible: true,
-    featured: true,
-    wide: false,
-    title: "OpenAlex Literature Search",
-    type: {
-      ja: "Research tool",
-      en: "Research tool"
+    "id": "cellular-senescence-transcriptome-analysis",
+    "categoryId": "life-omics",
+    "subjectDomainId": "life-sciences",
+    "kindId": "data-analysis",
+    "platformId": "notebook",
+    "title": {
+      "ja": "細胞老化のトランスクリプトーム解析",
+      "en": "Cellular senescence transcriptome analysis"
     },
-    description: {
-      ja: "研究テーマに関連する文献をOpenAlexから検索し、被引用数、出版年、Open Access、撤回状態、抄録などを確認しながら候補論文を探索するWebアプリです。",
-      en: "A literature-discovery web app that searches OpenAlex and helps review candidate papers using citation counts, publication year, Open Access status, retraction status, and abstracts."
+    "summary": {
+      "ja": "ヒト皮膚線維芽細胞の3条件を比較し、老化に伴う発現変化と、処置後に通常の発現水準へ近づく遺伝子を探索しました。",
+      "en": "An exploratory comparison of three conditions in human dermal fibroblasts to identify expression changes in senescence and shifts toward normal expression after treatment."
     },
-    technologies: ["HTML", "CSS", "JavaScript", "OpenAlex API", "localStorage"],
-    webApp: "https://moriomics.github.io/openalex-literature-search/",
-    github: "https://github.com/moriomics/openalex-literature-search"
+    "visible": true,
+    "order": 10,
+    "featuredOrder": 1,
+    "technologies": [
+      "Python",
+      "pandas",
+      "Fisher’s exact test",
+      "BH-FDR"
+    ],
+    "methodSummary": {
+      "ja": "発現倍率と通常の発現水準からの log2 距離で候補を抽出し、プローブ間の整合性を確認しました。GO解析では遺伝子集合に対し Fisher の正確確率検定と BH-FDR 補正を用いています。完全な再現には元データへのアクセスが必要です。",
+      "en": "Candidate selection used fold changes and log2 distance from normal expression, with probe consistency checks. GO enrichment used Fisher’s exact test and BH-FDR correction at the gene-set level. Full reproduction requires access to the source data."
+    },
+    "limitations": {
+      "ja": "探索的解析。各条件 n=1、元データは非公開です。遺伝子ごとの有意差や生物学的機能の回復は評価できません。",
+      "en": "Exploratory analysis with n=1 per condition and private source data. Gene-level significance and functional recovery cannot be established."
+    },
+    "links": {
+      "github": "https://github.com/moriomics/cellular-senescence-transcriptome-analysis",
+      "webApp": null,
+      "notebook": "https://github.com/moriomics/cellular-senescence-transcriptome-analysis/blob/main/analysis/senescence_treatment_analysis.ipynb"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/cellular-senescence-transcriptome-analysis#readme"
+      }
+    ]
   },
   {
-    id: "mol-calculator",
-    visible: true,
-    featured: false,
-    wide: false,
-    title: "Molarity Calculator",
-    type: {
-      ja: "Laboratory tool",
-      en: "Laboratory tool"
+    "id": "geo-age-expression",
+    "categoryId": "life-omics",
+    "subjectDomainId": "life-sciences",
+    "kindId": "analysis-tool",
+    "platformId": "notebook",
+    "title": {
+      "ja": "GEO 年齢と遺伝子発現の探索",
+      "en": "GEO age-associated expression"
     },
-    description: {
-      ja: "CAS番号からPubChemの化学物質情報を確認し、モル濃度から必要秤量値、または秤量値からモル濃度を計算する実験支援Webアプリです。",
-      en: "A laboratory calculation web app that looks up compound information from PubChem by CAS Registry Number and converts between molar concentration and required reagent mass."
+    "summary": {
+      "ja": "公開GEOから指定遺伝子を抽出し、連続年齢との関連と若年・高齢群の差を探索するNotebook。",
+      "en": "A reusable notebook for a selected gene, continuous-age associations and younger-versus-older comparisons in GEO."
     },
-    technologies: ["HTML", "CSS", "JavaScript", "PubChem PUG REST API"],
-    webApp: "https://moriomics.github.io/mol-calculator/",
-    github: "https://github.com/moriomics/mol-calculator"
+    "visible": true,
+    "order": 20,
+    "featuredOrder": 2,
+    "technologies": [
+      "Python",
+      "GEOparse",
+      "OLS",
+      "Spearman",
+      "Welch’s t-test"
+    ],
+    "methodSummary": {
+      "ja": "OLS回帰、Spearman相関、Welchのt検定を用い、結果をCSVとPNGに出力します。試料の選択、年齢情報、発現尺度はデータセットごとに確認が必要です。",
+      "en": "Implements OLS regression, Spearman correlation and Welch’s t-test, with CSV and PNG exports. Review sample selection, age metadata and expression scale for each dataset."
+    },
+    "limitations": {
+      "ja": "再利用可能な解析 Notebook。公開版に実データの実行結果は保存されていません。",
+      "en": "Reusable analysis notebook. The public version contains no saved real-data outputs."
+    },
+    "links": {
+      "github": "https://github.com/moriomics/geo-age-expression-analysis",
+      "webApp": null,
+      "notebook": "https://github.com/moriomics/geo-age-expression-analysis/blob/main/geo_age_expression_analysis.ipynb"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/geo-age-expression-analysis#readme"
+      }
+    ]
   },
   {
-    id: "pdf-toolkit",
-    visible: true,
-    featured: false,
-    wide: false,
-    title: "PDF Toolkit",
-    type: {
-      ja: "Document tool",
-      en: "Document tool"
+    "id": "geo-disease-expression",
+    "categoryId": "life-omics",
+    "subjectDomainId": "life-sciences",
+    "kindId": "analysis-tool",
+    "platformId": "notebook",
+    "title": {
+      "ja": "GEO 健常群・疾患群の発現比較",
+      "en": "GEO normal–disease expression"
     },
-    description: {
-      ja: "JPEG→PDF、PDFクロップ、OCR、PDF分割の4機能を、共通ナビゲーションと日本語/英語切り替えでまとめたブラウザベースのPDFツール集です。",
-      en: "A browser-based PDF utility suite combining JPEG-to-PDF conversion, PDF cropping, OCR, and PDF splitting under shared navigation and bilingual UI."
+    "summary": {
+      "ja": "GEOメタデータから群ラベルを推定し、監査CSVと手動補正を通して指定遺伝子の群間差を探索。",
+      "en": "Explore selected-gene group differences with heuristic GEO labels, audit CSVs and manual overrides."
     },
-    technologies: ["HTML", "CSS", "JavaScript", "PDF.js", "pdf-lib", "Tesseract.js", "JSZip"],
-    webApp: "https://moriomics.github.io/pdf-toolkit/",
-    github: "https://github.com/moriomics/pdf-toolkit"
+    "visible": true,
+    "order": 30,
+    "featuredOrder": null,
+    "technologies": [
+      "Python",
+      "GEOparse",
+      "Welch’s t-test",
+      "statsmodels"
+    ],
+    "methodSummary": {
+      "ja": "Welchのt検定、任意の年齢・性別共変量を用いたOLSとHC3標準誤差をコードで確認。群判定はヒューリスティックで、監査・修正が必要です。公開Notebookに保存済み実行出力はありません。診断性能、因果関係、疾患関連の確証として扱いません。",
+      "en": "The code includes Welch’s t-test and optional age/sex-adjusted OLS with HC3 standard errors. Group labeling is heuristic and requires audit and correction. No saved execution outputs are present. These methods do not establish diagnostic performance, causality or confirmed disease associations."
+    },
+    "limitations": {
+      "ja": "群ラベルの監査が必要です。公開版に実データの実行結果は保存されていません。",
+      "en": "Group labels require review. The public version contains no saved real-data outputs."
+    },
+    "links": {
+      "github": "https://github.com/moriomics/geo-disease-expression-analysis",
+      "webApp": null,
+      "notebook": "https://github.com/moriomics/geo-disease-expression-analysis/blob/main/geo_normal_disease_analysis.ipynb"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/geo-disease-expression-analysis#readme"
+      }
+    ]
   },
   {
-    id: "chatgpt-conversation-exporter",
-    visible: true,
-    featured: false,
-    wide: false,
-    title: "ChatGPT Conversation Exporter",
-    type: {
-      ja: "Chrome extension",
-      en: "Chrome extension"
+    "id": "mol-calculator",
+    "categoryId": "life-omics",
+    "subjectDomainId": "life-sciences",
+    "kindId": "application",
+    "platformId": "web",
+    "title": {
+      "ja": "モル濃度・秤量計算",
+      "en": "Molarity calculator"
     },
-    description: {
-      ja: "ChatGPTの会話に含まれるプロンプトと回答を収集し、HTML保存と専用タブからのPDF印刷に対応するChrome拡張機能です。",
-      en: "A Chrome extension that collects prompts and responses from a ChatGPT conversation, exports an HTML copy, and opens a dedicated tab for PDF printing."
+    "summary": {
+      "ja": "PubChemの化合物情報と製品表示値を使い、実験試薬の濃度・必要秤量を計算するWebアプリ。",
+      "en": "A laboratory web app for molarity and reagent mass calculations using PubChem or product-label values."
     },
-    technologies: ["JavaScript", "Chrome Extensions", "Manifest V3", "HTML", "CSS", "MathML"],
-    webApp: null,
-    github: "https://github.com/moriomics/chatgpt-conversation-exporter",
-    note: {
-      ja: "Chrome拡張機能 — インストールして利用",
-      en: "Chrome extension — installation required"
-    }
+    "visible": true,
+    "order": 40,
+    "featuredOrder": 3,
+    "technologies": [
+      "JavaScript",
+      "PubChem API",
+      "HTML / CSS"
+    ],
+    "methodSummary": {
+      "ja": "READMEにはCASチェックディジット、複数候補の選択、製品表示の分子量の手動入力、純度補正、計算式表示を記載。PubChemの情報と実際の塩・水和物等の製品情報は一致しない場合があります。",
+      "en": "The README documents CAS check digits, explicit compound selection, manual molecular weight, purity correction and displayed formulas. PubChem metadata can differ from the actual salt, hydrate or product label."
+    },
+    "limitations": {
+      "ja": "実験支援Webアプリ",
+      "en": "Laboratory web application"
+    },
+    "links": {
+      "github": "https://github.com/moriomics/mol-calculator",
+      "webApp": "https://moriomics.github.io/mol-calculator/"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/mol-calculator#readme"
+      }
+    ]
+  },
+  {
+    "id": "openalex-literature-search",
+    "categoryId": "productivity-analytics-apps",
+    "subjectDomainId": "cross-disciplinary",
+    "kindId": "application",
+    "platformId": "web",
+    "title": {
+      "ja": "OpenAlex 文献探索",
+      "en": "OpenAlex literature search"
+    },
+    "summary": {
+      "ja": "引用数・出版年・OA・撤回状態を確認しながら候補論文を探索し、検索条件とともにCSVへ出力。",
+      "en": "Explore papers using citations, publication year, OA and retraction status, then export results with search conditions."
+    },
+    "visible": true,
+    "order": 50,
+    "featuredOrder": null,
+    "technologies": [
+      "JavaScript",
+      "OpenAlex API",
+      "localStorage"
+    ],
+    "methodSummary": {
+      "ja": "複数分野の研究を支援するツールとして分類。ライフサイエンス専用ではありません。READMEの利用手順では利用者のAPIキーが必要で、CSV出力は表示中のページに限られます。",
+      "en": "Classified as cross-disciplinary research support, rather than life-science-specific analysis. The README requires a user API key, and CSV export covers only the displayed page."
+    },
+    "limitations": {
+      "ja": "APIキーが必要 ／ 検索支援",
+      "en": "API key required / literature discovery"
+    },
+    "links": {
+      "github": "https://github.com/moriomics/openalex-literature-search",
+      "webApp": "https://moriomics.github.io/openalex-literature-search/"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/openalex-literature-search#readme"
+      }
+    ]
   },
   {
     "id": "local-transcriber",
+    "categoryId": "productivity-analytics-apps",
+    "subjectDomainId": "cross-disciplinary",
+    "kindId": "application",
+    "platformId": "desktop",
+    "title": {
+      "ja": "Local Transcriber",
+      "en": "Local Transcriber"
+    },
+    "summary": {
+      "ja": "音声・動画をローカルで文字起こしし、原文と編集文を分けて保持するWindowsアプリ。",
+      "en": "A Windows app for local audio/video transcription with separate raw and edited text."
+    },
     "visible": true,
-    "featured": false,
-    "wide": false,
-    "title": "Local Transcriber",
-    "type": {
-      "ja": "Windows desktop application",
-      "en": "Windows desktop application"
-    },
-    "description": {
-      "ja": "録音済みの音声・動画をローカルで文字起こしするWindows向けアプリ。セグメント単位の編集、選択セルのコピー、TXT・SRT・JSON・Word出力と、確認後の任意のAI整形・要約に対応します。",
-      "en": "A Windows desktop application for local transcription of recorded audio and video, with segment editing, selected-cell copying, TXT/SRT/JSON/Word export, and optional AI formatting and summarization after confirmation."
-    },
+    "order": 60,
+    "featuredOrder": null,
     "technologies": [
-      "Python 3.14",
+      "Python",
       "PySide6",
       "faster-whisper",
-      "CTranslate2",
-      "FFmpeg",
-      "OpenAI Responses API"
+      "FFmpeg"
     ],
-    "details": {
-      "ja": [
-        [
-          "設計",
-          "認識原文と編集文を分けて保持。音声認識は別プロセスで実行し、外部AIへのテキスト送信は確認後に限定。"
-        ],
-        [
-          "検証状況",
-          "Windows実機・GPU文字起こし・OpenAI実APIとの連携を確認済み。Linux / Python 3.14で自動テスト41件が合格。"
-        ]
-      ],
-      "en": [
-        [
-          "Design",
-          "Separate raw and edited text, recognition in a worker process, and explicit confirmation before text is sent to an external AI service."
-        ],
-        [
-          "Validation",
-          "Maintainer-verified Windows operation, GPU transcription, and live OpenAI API integration. 41 automated tests passed on Linux / Python 3.14."
-        ]
-      ]
+    "methodSummary": {
+      "ja": "任意の外部AI処理では、確認後のテキストを送信します。対応環境と検証条件は公開資料に記載されています。",
+      "en": "Optional external AI processing sends text after confirmation. See the public documentation for supported environments and test conditions."
     },
-    "webApp": null,
-    "github": "https://github.com/moriomics/local-transcriber",
-    "note": {
-      "ja": "Windows向けMVP — ソース公開・環境構築が必要",
-      "en": "Windows MVP — source release; setup required"
-    }
+    "limitations": {
+      "ja": "Windows向け ／ 環境構築が必要",
+      "en": "Windows / setup required"
+    },
+    "links": {
+      "github": "https://github.com/moriomics/local-transcriber",
+      "webApp": null
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/local-transcriber#readme"
+      }
+    ]
   },
   {
-    id: "image-resizer",
-    visible: true,
-    featured: false,
-    wide: false,
-    title: "Image Resizer",
-    type: {
-      ja: "Image tool",
-      en: "Image tool"
+    "id": "trinary-image-app",
+    "categoryId": "productivity-analytics-apps",
+    "subjectDomainId": "cross-disciplinary",
+    "kindId": "application",
+    "platformId": "desktop",
+    "title": {
+      "ja": "グレースケール画像の3値化",
+      "en": "Grayscale image trinarization"
     },
-    description: {
-      ja: "複数画像のリサイズ、写真プリセット、PNG/JPEG出力、ZIP保存に対応したシンプルなブラウザベースの画像リサイズツールです。",
-      en: "A lightweight browser-based image resizer supporting multiple images, photo presets, PNG/JPEG output, and ZIP download."
+    "summary": {
+      "ja": "画像を黒・グレー・白に分類。2しきい値Otsu法、形態学的処理、バッチ処理と集計出力に対応。",
+      "en": "Classify images into black, gray and white with two-threshold Otsu, morphology, batch processing and summary exports."
     },
-    technologies: ["HTML", "CSS", "JavaScript", "Browser APIs"],
-    webApp: "https://moriomics.github.io/image-resizer/",
-    github: "https://github.com/moriomics/image-resizer"
+    "visible": true,
+    "order": 70,
+    "featuredOrder": null,
+    "technologies": [
+      "Python",
+      "Tkinter",
+      "NumPy",
+      "Pillow"
+    ],
+    "methodSummary": {
+      "ja": "しきい値で画像を3値化し、集計をCSV、Excel、ZIPに出力できます。",
+      "en": "The app applies thresholds for three-level image segmentation and supports CSV, Excel and ZIP exports."
+    },
+    "limitations": {
+      "ja": "汎用画像処理 ／ デスクトップ",
+      "en": "General image processing / desktop"
+    },
+    "links": {
+      "github": "https://github.com/moriomics/trinary-image-app",
+      "webApp": null
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/trinary-image-app#readme"
+      }
+    ]
   },
   {
-    id: "trinary-image-app",
-    visible: true,
-    featured: false,
-    wide: true,
-    title: "Grayscale Trinarization Desktop App",
-    type: {
-      ja: "Desktop application",
-      en: "Desktop application"
+    "id": "pdf-toolkit",
+    "categoryId": "productivity-analytics-apps",
+    "subjectDomainId": "cross-disciplinary",
+    "kindId": "application",
+    "platformId": "web",
+    "title": {
+      "ja": "PDF Toolkit",
+      "en": "PDF Toolkit"
     },
-    description: {
-      ja: "画像を黒・グレー・白の3クラスへ分類するPython/Tkinterデスクトップアプリです。2しきい値版Otsu法、3値ノイズ除去・モルフォロジー、バッチ処理、CSV/Excel/ZIP出力に対応します。",
-      en: "A Python/Tkinter desktop application that classifies grayscale images into black, gray, and white classes, with two-threshold Otsu, trinary denoising and morphology, batch processing, and CSV/Excel/ZIP export."
+    "summary": {
+      "ja": "JPEG→PDF、クロップ、OCR、分割を、共通ナビゲーションと日英UIで利用するツール集。",
+      "en": "JPEG-to-PDF, crop, OCR and split tools under shared navigation and Japanese/English UI."
     },
-    technologies: ["Python", "Tkinter", "NumPy", "Pillow", "openpyxl", "PyInstaller"],
-    webApp: null,
-    github: "https://github.com/moriomics/trinary-image-app",
-    note: {
-      ja: "デスクトップアプリ — ブラウザデモなし",
-      en: "Desktop application — no browser demo"
-    }
+    "visible": true,
+    "order": 80,
+    "featuredOrder": null,
+    "technologies": [
+      "JavaScript",
+      "PDF.js",
+      "pdf-lib",
+      "Tesseract.js"
+    ],
+    "methodSummary": {
+      "ja": "4つのPDF操作を個別の画面で提供します。外部CDNからライブラリを読み込むため、ネットワーク接続が必要です。",
+      "en": "Four PDF tools are available in separate views. A network connection is required to load libraries from external CDNs."
+    },
+    "limitations": {
+      "ja": "ブラウザで利用",
+      "en": "Browser application"
+    },
+    "links": {
+      "github": "https://github.com/moriomics/pdf-toolkit",
+      "webApp": "https://moriomics.github.io/pdf-toolkit/"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/pdf-toolkit#readme"
+      }
+    ]
   },
   {
-    id: "geo-age-expression",
-    visible: true,
-    featured: false,
-    wide: true,
-    title: "GEO Age-Associated Gene Expression Analysis",
-    type: { ja: "Python / Jupyter解析ツール", en: "Python / Jupyter analysis tool" },
-    description: {
-      ja: "NCBI GEOの公開データから指定遺伝子を抽出し、年齢と発現量の関連を探索するNotebook。年齢を連続変数として扱う解析と、若年・高齢群の比較に対応します。",
-      en: "A reusable Jupyter notebook for exploring associations between age and a selected gene's expression in public NCBI GEO data, using both continuous age and age-group comparisons."
+    "id": "chatgpt-conversation-exporter",
+    "categoryId": "productivity-analytics-apps",
+    "subjectDomainId": "cross-disciplinary",
+    "kindId": "application",
+    "platformId": "extension",
+    "title": {
+      "ja": "ChatGPT Conversation Exporter",
+      "en": "ChatGPT Conversation Exporter"
     },
-    technologies: ["Python", "Jupyter", "GEOparse", "pandas", "SciPy", "statsmodels", "Matplotlib"],
-    details: {
-      ja: [
-        ["目的・入力", "GSE IDとNCBI Gene IDを指定して発現量と年齢情報を取得。"],
-        ["解析", "OLS回帰、Spearman相関、若年・高齢群のWelchのt検定。CSV・PNG出力。"],
-        ["検証", "データセットに応じて年齢メタデータ、対象試料、発現値の尺度を確認する必要があります。検証済みGSEの網羅的な一覧は未掲載です。"],
-        ["制約", "マイクロアレイと一部のbulk RNA-seq形式に対応。RNA-seqの探索的比較はカウントベースの差次的発現解析の代替ではありません。"],
-        ["再現方法", "公開Notebookとrequirements.txtを用意。GSE・Gene IDを設定して実行し、必要に応じて発現行列を指定します。"]
-      ],
-      en: [
-        ["Goal / input", "Set a GSE accession and NCBI Gene ID to obtain expression and age metadata."],
-        ["Methods", "OLS regression, Spearman correlation, and Welch's t-test for younger versus older groups; CSV and PNG exports."],
-        ["Verification", "Age metadata, specimen selection, and expression scale must be checked per dataset. No comprehensive list of validated GSE accessions is published."],
-        ["Limitations", "Supports microarray and selected bulk RNA-seq formats. Exploratory RNA-seq comparisons do not replace count-based differential expression analysis."],
-        ["Reproducibility", "Notebook and requirements.txt are public. Set GSE / Gene ID and provide a local expression matrix if needed."]
-      ]
+    "summary": {
+      "ja": "会話のHTML保存と、専用タブからのPDF印刷に対応するChrome拡張機能。",
+      "en": "A Chrome extension for saving conversations as HTML and printing PDF from a dedicated tab."
     },
-    webApp: null,
-    github: "https://github.com/moriomics/geo-age-expression-analysis",
-    note: { ja: "Jupyter Notebook — ブラウザデモなし", en: "Jupyter Notebook — no browser demo" }
+    "visible": true,
+    "order": 90,
+    "featuredOrder": null,
+    "technologies": [
+      "JavaScript",
+      "Manifest V3",
+      "MathML"
+    ],
+    "methodSummary": {
+      "ja": "READMEは自動テスト10件を記載していますが、実際のChrome印刷プレビューの検証は別です。完全収集の保証はなく、サイトのUI変更の影響を受けます。ストア配布ではなく手動インストールが必要です。",
+      "en": "The README reports ten automated tests, distinct from live Chrome print-preview verification. Completeness is not guaranteed, and site UI changes can affect collection. Manual unpacked installation is required."
+    },
+    "limitations": {
+      "ja": "Chrome拡張 ／ 手動インストール",
+      "en": "Chrome extension / manual installation"
+    },
+    "links": {
+      "github": "https://github.com/moriomics/chatgpt-conversation-exporter",
+      "webApp": null
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/chatgpt-conversation-exporter#readme"
+      }
+    ]
   },
   {
-    id: "geo-disease-expression",
-    visible: true,
-    featured: false,
-    wide: true,
-    title: "GEO Normal–Disease Gene Expression Analysis",
-    type: { ja: "Python / Jupyter解析ツール", en: "Python / Jupyter analysis tool" },
-    description: {
-      ja: "NCBI GEOデータから指定遺伝子の発現量を取得し、健常群と疾患群を探索的に比較するNotebook。メタデータからの群判定を試み、必要に応じて手動指定できます。",
-      en: "A reusable Jupyter notebook for exploratory normal-versus-disease comparisons of a selected gene in NCBI GEO datasets. It attempts metadata-based group labeling, with a manual override option."
+    "id": "image-resizer",
+    "categoryId": "productivity-analytics-apps",
+    "subjectDomainId": "cross-disciplinary",
+    "kindId": "application",
+    "platformId": "web",
+    "title": {
+      "ja": "Image Resizer",
+      "en": "Image Resizer"
     },
-    technologies: ["Python", "Jupyter", "GEOparse", "pandas", "SciPy", "statsmodels", "Matplotlib"],
-    details: {
-      ja: [
-        ["目的・入力", "GSE IDとNCBI Gene IDを指定。サンプルの診断情報から群を推定し、CSVで群ラベルを上書き可能。"],
-        ["解析", "健常・疾患2群の発現比較。必要に応じて年齢・性別などの共変量を指定できます。"],
-        ["検証", "群ラベルの自動判定結果を監査用CSVで確認してから解釈します。自動分類がすべてのGSEで正しいことは保証されません。"],
-        ["制約", "比較群の定義、組織・採取条件、発現値の尺度に依存します。データセットによって追加設定や手動確認が必要です。"],
-        ["再現方法", "公開Notebookとrequirements.txtを使用。GSE・Gene IDを設定し、生成された監査ファイルを確認します。"]
-      ],
-      en: [
-        ["Goal / input", "Set GSE and NCBI Gene ID. Group labels are inferred from sample metadata when possible and can be overridden using CSV."],
-        ["Methods", "Normal-versus-disease expression comparison with optional age / sex covariates."],
-        ["Verification", "Review generated audit CSV files before interpretation; automatic group labeling is not guaranteed to be correct for every GSE."],
-        ["Limitations", "Results depend on group definitions, tissue and collection conditions, and expression scale. Some datasets require manual configuration."],
-        ["Reproducibility", "Notebook and requirements.txt are public. Configure GSE / Gene ID and inspect the generated audit files."]
-      ]
+    "summary": {
+      "ja": "複数画像のリサイズ、写真プリセット、PNG・JPEGとZIP保存に対応。",
+      "en": "Batch image resizing, photo presets and PNG/JPEG/ZIP exports."
     },
-    webApp: null,
-    github: "https://github.com/moriomics/geo-disease-expression-analysis",
-    note: { ja: "Jupyter Notebook — ブラウザデモなし", en: "Jupyter Notebook — no browser demo" }
+    "visible": true,
+    "order": 100,
+    "featuredOrder": null,
+    "technologies": [
+      "JavaScript",
+      "Browser APIs",
+      "HTML / CSS"
+    ],
+    "methodSummary": {
+      "ja": "READMEとサイトの掲載説明を確認。汎用画像変換ツールとして配置し、高度な画像認識や機械学習の実績とは表記しません。",
+      "en": "Reviewed against the README and portfolio description. Presented as general image conversion; no machine-learning or advanced image-recognition claim is made."
+    },
+    "limitations": {
+      "ja": "ブラウザで利用",
+      "en": "Browser application"
+    },
+    "links": {
+      "github": "https://github.com/moriomics/image-resizer",
+      "webApp": "https://moriomics.github.io/image-resizer/"
+    },
+    "sources": [
+      {
+        "url": "https://github.com/moriomics/image-resizer#readme"
+      }
+    ]
   }
 ];
-
